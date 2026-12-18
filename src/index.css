@@ -64,3 +64,12 @@ html.dark .engrave { border-color: rgba(0,0,0,.6); box-shadow: 0 1px 0 rgba(255,
     radial-gradient(650px 500px at 18% 72%, rgba(114, 30, 43, 0.55), transparent 62%),
     linear-gradient(155deg, #6b1c28 0%, #3d0f17 50%, #18060a 100%);
 }
+
+/* ---- Gold Metallic Emboss untuk Monogram MU ---- */
+.emboss-gold {
+  background: linear-gradient(145deg, #fcf3cf 0%, #dfbd69 35%, #b88c36 68%, #f3dca0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(255, 248, 220, 0.35)) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.75));
+}
