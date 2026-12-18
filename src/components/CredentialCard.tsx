@@ -155,7 +155,7 @@ export default function CredentialCard() {
                     <span className="pass-box max-w-[68%] rounded-[4px] px-2 py-1 text-[8px] font-semibold uppercase leading-tight tracking-[0.15em] text-white/85">
                       {profile.target}
                     </span>
-                    <span className="emboss-m font-serif text-[32px] leading-none">{profile.initials}</span>
+                    <span className="emboss-gold font-serif text-[32px] leading-none">{profile.initials}</span>
                   </div>
 
                   {/* Middle-left Name */}
@@ -207,7 +207,7 @@ export default function CredentialCard() {
                 <div className="relative z-20 flex h-full flex-col justify-between p-4 sm:p-5">
                   <div>
                     <div className="flex items-center justify-between">
-                      <span className="emboss-m font-serif text-[32px] leading-none">{profile.initials}</span>
+                      <span className="emboss-gold font-serif text-[32px] leading-none">{profile.initials}</span>
                       <span className="text-[9px] font-semibold uppercase tracking-[0.26em] text-white/70">
                         {t.card_back}
                       </span>
