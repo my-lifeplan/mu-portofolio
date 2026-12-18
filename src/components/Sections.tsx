@@ -87,7 +87,9 @@ export function Certificates() {
     const k = (e: KeyboardEvent) => { if (zoom) { if (e.key === 'Escape') setZoom(null); return; } if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); };
     window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k);
   });
-  const arrow = 'glass grid h-11 w-11 place-items-center rounded-full disabled:opacity-30';
+  const arrow = 'glass grid h-11 w-11 shrink-0 place-items-center rounded-full disabled:opacity-30';
+  const current = certificates[i];
+
   return (
     <section className="mx-auto max-w-6xl overflow-hidden px-5 py-24 sm:px-10">
       <SectionHeading>{t.certs_title}</SectionHeading>
@@ -105,16 +107,39 @@ export function Certificates() {
       </div>
       <div className="mt-6 flex items-center justify-center gap-5">
         <button className={arrow} onClick={() => go(-1)} disabled={i === 0} aria-label="Previous"><ChevronLeft size={18} /></button>
-        <div className="min-w-[220px] text-center"><p className="font-serif text-2xl tabular-nums">{String(i + 1).padStart(2, '0')} <span className="text-fg/40">/ {String(n).padStart(2, '0')}</span></p>
-          <p className="mt-1 font-serif text-xl font-semibold leading-tight">{certificates[i].title}</p>
-          <p className="text-[11px] text-fg/55">{certificates[i].issuer}{certificates[i].date ? ` · ${certificates[i].date}` : ''}</p></div>
+        <div className="min-w-[220px] text-center">
+          <p className="font-serif text-2xl tabular-nums">{String(i + 1).padStart(2, '0')} <span className="text-fg/40">/ {String(n).padStart(2, '0')}</span></p>
+          <p className="mt-1 font-serif text-xl font-semibold leading-tight">{current.title}</p>
+          <p className="text-[11px] text-fg/55">{current.issuer}{current.date ? ` · ${current.date}` : ''}</p>
+          {current.verifyUrl && (
+            <a
+              href={current.verifyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2.5 inline-flex items-center gap-1 rounded-full border border-accent2/45 bg-accent2/10 px-3 py-1 text-[10.5px] font-semibold uppercase tracking-wider text-accent2 transition hover:bg-accent2 hover:text-white"
+            >
+              Verify Credential ↗
+            </a>
+          )}
+        </div>
         <button className={arrow} onClick={() => go(1)} disabled={i === n - 1} aria-label="Next"><ChevronRight size={18} /></button>
       </div>
       <AnimatePresence>
         {zoom && (
-          <motion.div className="fixed inset-0 z-[90] grid place-items-center bg-black/80 p-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setZoom(null)}>
+          <motion.div className="fixed inset-0 z-[90] flex flex-col items-center justify-center gap-4 bg-black/80 p-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setZoom(null)}>
             <button className="absolute right-5 top-5 grid h-10 w-10 place-items-center rounded-full bg-white/10 text-white" aria-label={t.close}><X size={20} /></button>
             <motion.div initial={{ scale: 0.92 }} animate={{ scale: 1 }} className="aspect-[1.414] w-[min(94vw,900px)] overflow-hidden rounded-md" onClick={(e) => e.stopPropagation()}><CertFace c={zoom} /></motion.div>
+            {zoom.verifyUrl && (
+              <a
+                href={zoom.verifyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur transition hover:bg-white/20"
+              >
+                Verify on Credly ↗
+              </a>
+            )}
           </motion.div>
         )}
       </AnimatePresence>
