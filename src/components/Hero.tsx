@@ -48,7 +48,7 @@ export default function Hero({ loaded }: { loaded: boolean }) {
         <div className="order-2 lg:order-1">
           <motion.div
             variants={rise}
-            className="mb-6 inline-flex flex-wrap items-center gap-1 rounded-full border border-white/20 bg-black/30 p-1 text-[12px] backdrop-blur"
+            className="mb-6 hidden md:inline-flex flex-wrap items-center gap-1 rounded-full border border-white/20 bg-black/30 p-1 text-[12px] backdrop-blur"
             role="group"
             aria-label={t.view_as}
           >
