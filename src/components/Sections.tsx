@@ -16,11 +16,15 @@ export function Metrics() {
   ];
   return (
     <section id="metrics" className="mx-auto max-w-6xl px-5 sm:px-10">
-      <div className="grid grid-cols-2 border-y border-fg/15 md:grid-cols-4 md:divide-x divide-fg/15">
+      <div className="grid grid-cols-2 divide-x divide-y border-y border-fg/15 divide-fg/15 md:grid-cols-4 md:divide-y-0">
         {items.map((i) => (
-          <div key={i.l} className="px-5 py-8">
-            <div className="font-serif text-5xl font-semibold"><Counter to={i.v} decimals={i.d} suffix={i.s} /></div>
-            <div className="mt-2 text-[11px] uppercase tracking-[0.18em] text-fg/55">{i.l}</div>
+          <div key={i.l} className="px-3.5 py-6 sm:px-5 sm:py-8">
+            <div className="font-serif text-[28px] font-semibold tracking-tight sm:text-4xl md:text-5xl">
+              <Counter to={i.v} decimals={i.d} suffix={i.s} />
+            </div>
+            <div className="mt-2 text-[10px] uppercase tracking-[0.16em] text-fg/55 sm:text-[11px] sm:tracking-[0.18em]">
+              {i.l}
+            </div>
           </div>
         ))}
       </div>
