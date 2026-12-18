@@ -160,11 +160,10 @@ export default function CredentialCard() {
 
                   {/* Middle-left Name */}
                   <div className="my-auto px-4 pt-6">
-                    <div className="max-w-[60%]">
-                      <p className="font-sans text-[20px] font-extrabold uppercase leading-[1.06] tracking-wide text-white drop-shadow-[0_2px_10px_rgba(0,0,0,.9)] sm:text-[22px]">
-                        Mayshar<wbr />oh
-                        <br />
-                        Ufairoh
+                    <div className="max-w-[66%]">
+                      <p className="font-sans text-[16.5px] font-extrabold uppercase leading-[1.1] tracking-wide text-white drop-shadow-[0_2px_10px_rgba(0,0,0,.9)] sm:text-[18.5px]">
+                        <span className="block whitespace-nowrap">Maysharoh</span>
+                        <span className="block whitespace-nowrap">Ufairoh</span>
                       </p>
                       <p className="mt-1.5 text-[8.5px] font-semibold uppercase tracking-[0.2em] text-white/75">
                         {t.card_role}
