@@ -278,9 +278,17 @@ export const projects: Project[] = [
 ];
 
 /* ---------- Certificates (add yours; image falls back to a placeholder) ---------- */
-export interface Certificate { id: string; title: string; issuer: string; date?: string; image: string }
+export interface Certificate { id: string; title: string; issuer: string; date?: string; image: string; verifyUrl?: string }
 export const certificates: Certificate[] = [
-  { id: 'pwc', title: 'Audit Job Simulation', issuer: 'PwC US · Forage', image: '/images/certs/pwc-audit.jpg' },
+  {
+    id: 'mckinsey',
+    title: 'Forward Program',
+    issuer: 'McKinsey.org',
+    date: 'Dec 2026',
+    image: '/images/certs/mckinsey-forward.jpg',
+    verifyUrl: 'https://www.credly.com/badges/dc5e0645-6835-40d9-b3b8-d9c63d862f10/public_url',
+  },
+  { id: 'pwc', title: 'Audit Job Simulation', issuer: 'PwC US · Forage', date: 'Oct 2026', image: '/images/certs/pwc-audit.jpg' },
   { id: 'kpmg', title: 'Career Catalyst: Advisory', issuer: 'KPMG U.S. · Forage', date: 'Oct 2026', image: '/images/certs/kpmg-advisory.jpg' },
   { id: 'deloitte', title: 'Data Analytics Job Simulation', issuer: 'Deloitte Australia · Forage', date: 'Jul 2026', image: '/images/certs/deloitte-analytics.jpg' },
 ];
