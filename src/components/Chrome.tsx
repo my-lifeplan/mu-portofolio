@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { Download, Moon, Sun, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { assets, languages, profile, type Lang, type UIKeys } from '../data/portfolioData';
+import { assets, languages, profile, type Lang, type Lens, type UIKeys } from '../data/portfolioData';
 import { useApp } from '../context';
 import { EASE } from './shared';
 
@@ -40,7 +40,7 @@ const links: [string, keyof UIKeys][] = [
 
 /* ---------- Floating glass pill navbar ---------- */
 export function Navbar({ lang, setLang, dark, toggleDark }: { lang: Lang; setLang: (l: Lang) => void; dark: boolean; toggleDark: () => void }) {
-  const { t } = useApp();
+  const { t, lens, setLens } = useApp();
   const [active, setActive] = useState('overview');
   const [open, setOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
@@ -56,34 +56,74 @@ export function Navbar({ lang, setLang, dark, toggleDark }: { lang: Lang; setLan
     document.addEventListener('mousedown', f); return () => document.removeEventListener('mousedown', f);
   }, []);
 
-  const btn = 'grid h-9 w-9 place-items-center rounded-full transition hover:bg-fg/10';
+  const onHero = active === 'overview';
+  /* Saat di atas Hero Burgundy, gunakan kaca gelap transparan agar tidak pudar di Light Mode */
+  const pillStyle = onHero
+    ? 'bg-black/25 backdrop-blur-md border border-white/25 text-white shadow-lg'
+    : 'glass text-fg';
+
+  const btn = `grid h-9 w-9 place-items-center rounded-full transition ${onHero ? 'hover:bg-white/15' : 'hover:bg-fg/10'}`;
+  const mobileLenses: [Lens, string][] = [
+    ['assurance', 'Assurance'],
+    ['advisory', 'Advisory'],
+  ];
+
   return (
     <>
-      <header className="fixed inset-x-0 top-4 z-50 flex items-center justify-between px-4 sm:px-8">
-        <div className="flex items-center gap-2">
-          <button className="glass grid h-11 w-11 place-items-center rounded-full" onClick={() => setOpen(true)} aria-label={t.menu}>
-            <span className="flex flex-col gap-[5px]"><i className="block h-px w-5 bg-fg" /><i className="block h-px w-5 bg-fg" /></span>
+      <header className="fixed inset-x-0 top-4 z-50 flex items-center justify-between gap-1.5 px-3.5 sm:px-8">
+        {/* Kiri: Tombol Menu & Logo MU */}
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <button className={`${pillStyle} grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-full transition-colors`} onClick={() => setOpen(true)} aria-label={t.menu}>
+            <span className="flex flex-col gap-[5px]">
+              <i className={`block h-px w-4 sm:w-5 ${onHero ? 'bg-white' : 'bg-fg'}`} />
+              <i className={`block h-px w-4 sm:w-5 ${onHero ? 'bg-white' : 'bg-fg'}`} />
+            </span>
           </button>
-          <a href="#overview" aria-label="Home" className="glass grid h-11 w-11 place-items-center rounded-full">
-            <span className="emboss font-serif text-lg font-semibold tracking-wider">{profile.initials}</span>
+          <a href="#overview" aria-label="Home" className={`${pillStyle} grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-full transition-colors`}>
+            <span className={`${onHero ? 'text-white/90' : 'emboss'} font-serif text-base sm:text-lg font-semibold tracking-wider`}>{profile.initials}</span>
           </a>
         </div>
 
-        <nav className="glass hidden items-center gap-1 rounded-full p-1 md:flex" aria-label="Primary">
+        {/* Tengah (Phone Mode): View As Pill tepat di antara MU dan EN */}
+        <div className={`${pillStyle} flex items-center rounded-full p-1 text-[10.5px] md:hidden`} role="group" aria-label={t.view_as}>
+          {mobileLenses.map(([k, shortLabel]) => (
+            <button
+              key={k}
+              onClick={() => setLens(k)}
+              aria-pressed={lens === k}
+              className="relative rounded-full px-2.5 py-1.5 font-semibold leading-none"
+            >
+              {lens === k && (
+                <motion.span
+                  layoutId="mobile-lens-pill"
+                  className="absolute inset-0 rounded-full bg-accent2 shadow-sm transition-colors duration-300"
+                  transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+                />
+              )}
+              <span className={`relative ${lens === k ? 'text-white' : onHero ? 'text-white/75' : 'text-fg/75'}`}>
+                {shortLabel}
+              </span>
+            </button>
+          ))}
+        </div>
+
+        {/* Tengah (Desktop): Navigasi Utama */}
+        <nav className={`${pillStyle} hidden items-center gap-1 rounded-full p-1 md:flex transition-colors`} aria-label="Primary">
           {links.map(([id, key]) => (
             <a key={id} href={`#${id}`} className="relative rounded-full px-4 py-2 text-[13px] font-medium">
-              {active === id && <motion.span layoutId="nav-active" className="absolute inset-0 rounded-full bg-accent/15" />}
-              <span className={`relative ${active === id ? 'text-accent' : 'text-fg/70'}`}>{t[key]}</span>
+              {active === id && <motion.span layoutId="nav-active" className={`absolute inset-0 rounded-full ${onHero ? 'bg-white/20' : 'bg-accent/15'}`} />}
+              <span className={`relative ${active === id ? (onHero ? 'text-white font-semibold' : 'text-accent') : (onHero ? 'text-white/75 hover:text-white' : 'text-fg/70')}`}>{t[key]}</span>
             </a>
           ))}
         </nav>
 
-        <div className="glass flex items-center gap-1 rounded-full p-1">
+        {/* Kanan: Bahasa & Tema (Bulan saat Dark Mode, Matahari saat Light Mode) */}
+        <div className={`${pillStyle} flex shrink-0 items-center gap-0.5 sm:gap-1 rounded-full p-1 transition-colors`}>
           <div className="relative" ref={langRef}>
-            <button className={`${btn} w-auto px-3 text-[12px] font-semibold uppercase tracking-wider`} onClick={() => setLangOpen((o) => !o)} aria-label="Language" aria-expanded={langOpen}>{lang}</button>
+            <button className={`${btn} w-auto px-2.5 sm:px-3 text-[11px] sm:text-[12px] font-semibold uppercase tracking-wider`} onClick={() => setLangOpen((o) => !o)} aria-label="Language" aria-expanded={langOpen}>{lang}</button>
             <AnimatePresence>
               {langOpen && (
-                <motion.ul initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} className="glass absolute right-0 mt-3 w-44 overflow-hidden rounded-xl py-1 text-sm">
+                <motion.ul initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} className="glass absolute right-0 mt-3 w-44 overflow-hidden rounded-xl py-1 text-sm text-fg">
                   {languages.map((l) => (
                     <li key={l.code}><button onClick={() => { setLang(l.code); setLangOpen(false); }} className={`w-full px-4 py-2 text-left hover:bg-fg/10 ${l.code === lang ? 'font-semibold text-accent' : ''}`}>{l.label}</button></li>
                   ))}
@@ -91,7 +131,9 @@ export function Navbar({ lang, setLang, dark, toggleDark }: { lang: Lang; setLan
               )}
             </AnimatePresence>
           </div>
-          <button className={btn} onClick={toggleDark} aria-label="Toggle theme">{dark ? <Sun size={16} /> : <Moon size={16} />}</button>
+          <button className={btn} onClick={toggleDark} aria-label="Toggle theme">
+            {dark ? <Moon size={15} /> : <Sun size={15} />}
+          </button>
         </div>
       </header>
 
@@ -102,7 +144,7 @@ export function Navbar({ lang, setLang, dark, toggleDark }: { lang: Lang; setLan
             <motion.aside className="glass fixed bottom-3 left-3 top-3 z-[80] flex w-[min(86vw,340px)] flex-col rounded-2xl p-6"
               initial={{ x: '-110%' }} animate={{ x: 0 }} exit={{ x: '-110%' }} transition={{ duration: 0.5, ease: EASE }}>
               <div className="mb-8 flex items-center justify-between"><span className="font-serif text-2xl">{t.menu}</span>
-                <button onClick={() => setOpen(false)} aria-label={t.close} className={btn}><X size={18} /></button></div>
+                <button onClick={() => setOpen(false)} aria-label={t.close} className="grid h-9 w-9 place-items-center rounded-full transition hover:bg-fg/10"><X size={18} /></button></div>
               <ul className="space-y-1">
                 {links.map(([id, key]) => (
                   <li key={id}><a href={`#${id}`} onClick={() => setOpen(false)} className="block border-b border-fg/10 py-3 font-serif text-2xl">{t[key]}</a></li>
