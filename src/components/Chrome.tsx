@@ -80,7 +80,7 @@ export function Navbar({ lang, setLang, dark, toggleDark }: { lang: Lang; setLan
             </span>
           </button>
           <a href="#overview" aria-label="Home" className={`${pillStyle} grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-full transition-colors`}>
-            <span className={`${onHero ? 'text-white/90' : 'emboss'} font-serif text-base sm:text-lg font-semibold tracking-wider`}>{profile.initials}</span>
+            <span className="emboss-gold font-serif text-base sm:text-lg font-semibold tracking-wider">{profile.initials}</span>
           </a>
         </div>
 
